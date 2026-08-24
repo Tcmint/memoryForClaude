@@ -1,0 +1,22 @@
+# Baseline training config for dense landmark prediction (UV map + mask)
+
+data:
+  train_dir: data/synthetic/train
+  val_dir: data/synthetic/val
+  image_size: 256
+
+model:
+  in_channels: 3
+  out_channels: 3  # 1 mask + 2 UV channels
+
+training:
+  batch_size: 8
+  num_epochs: 50
+  learning_rate: 0.0001
+  num_workers: 4
+  checkpoint_dir: checkpoints
+  save_every: 5
+
+loss:
+  mask_weight: 1.0
+  uv_weight: 1.0
